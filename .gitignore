@@ -1,0 +1,6 @@
+# scratch / temp
+_*.json
+_*.txt
+*.tmp
+*.log
+.DS_Store
