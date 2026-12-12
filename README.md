@@ -44,6 +44,18 @@ Questions live in `js/questions/chN.js` (one `TOC.addQuestions([...])` per modul
 Validate with `node tools/validate.js [N]` — it checks the schema and parses every
 formula with the bundled KaTeX.
 
+## Publishing (GitHub Pages)
+
+Keep the empty `.nojekyll` file in the repo root. Without it GitHub Pages runs
+Jekyll, which silently drops every path starting with `_` — including
+`js/*/_registry.js` — and the live app opens with no questions. Before pushing,
+and again once Pages has rebuilt:
+
+```
+node tools/check-site.js                                          # before pushing
+node tools/check-site.js https://penpro.github.io/toddler-to-turing/   # after Pages rebuilds
+```
+
 ## Credits
 
 - Math rendered with **[KaTeX](https://katex.org/)**, bundled offline in
